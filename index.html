@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contador - Copa Juvenil Asia 2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Roboto:wght@500;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #f5f5f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Roboto', sans-serif;
+            padding: 20px;
+        }
+
+        @font-face {
+            font-family: 'Sequel100Black-85';
+            src: url('./fonts/Sequel100Black-85.woff2') format('woff2'),
+                url('./fonts/Sequel100Black-85.woff') format('woff');
+            font-weight: 900;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        .countdown-banner {
+            background: #ffffff;
+            display: flex;
+            align-items: center;
+            padding: 15px 25px;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+            max-width: 1290px;
+        }
+
+        /* Logos Section */
+        .logos-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-copa {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .logo-copa svg {
+            width: 50px;
+            height: 50px;
+        }
+
+        .logo-copa span {
+            font-size: 8px;
+            font-weight: 700;
+            color: #000;
+            letter-spacing: 0.5px;
+            margin-top: 2px;
+        }
+
+        .logo-mitsubishi {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .logo-mitsubishi svg {
+            width: 35px;
+            height: 35px;
+        }
+
+        .logo-mitsubishi span {
+            font-size: 6px;
+            font-weight: 700;
+            color: #000;
+            letter-spacing: 0.3px;
+            margin-top: 3px;
+        }
+
+        .logo-asia {
+            font-family: 'Oswald', sans-serif;
+            font-size: 28px;
+            font-weight: 500;
+            color: #000;
+            line-height: 1;
+        }
+
+        .logo-asia sub {
+            font-size: 12px;
+            vertical-align: baseline;
+            position: relative;
+            top: -8px;
+        }
+
+        /* Divider */
+        .divider {
+            width: 2px;
+            height: 50px;
+            background: #ccc;
+        }
+
+        /* Faltan Text */
+        .faltan-text {
+            font-family: 'Sequel100Black-85';
+            font-size: 2.3rem;
+            font-weight: 700;
+            color: #000;
+        }
+
+        /* Time Blocks */
+        .time-blocks {
+            display: flex;
+            gap: 8px;
+        }
+
+        .time-block {
+            background: #FFD200;
+            border-radius: 5px;
+            padding: 10px 15px;
+            min-width: 85px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .time-block .label {
+            font-size: 11px;
+            font-weight: 700;
+            color: #000;
+            letter-spacing: 1px;
+            margin-bottom: 2px;
+        }
+
+        .time-block .number {
+            font-family: 'Oswald', sans-serif;
+            font-size: 42px;
+            font-weight: 700;
+            color: #000;
+            line-height: 1;
+        }
+
+        /* Final Text */
+        .final-text {
+            font-family: 'Sequel100Black-85';
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #000;
+            line-height: 1.1;
+            text-align: left;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        
+        /* Tablet */
+        @media (max-width: 1100px) {
+            .countdown-banner {
+                padding: 10px;
+                gap: 5px;
+            }
+
+            .faltan-text {
+                font-size: 1.5rem;
+            }
+
+            .time-block {
+                min-width: 70px;
+                padding: 8px 12px;
+            }
+
+            .time-block .number {
+                font-size: 32px;
+            }
+
+            .time-block .label {
+                font-size: 9px;
+            }
+
+            .final-text {
+                font-size: 18px;
+            }
+        }
+
+        /* Mobile Large */
+        @media (max-width: 768px) {
+            .countdown-banner {
+                /*flex-direction: column;*/
+                padding: 10px;
+                gap: 15px;
+            }
+
+            .logos-section {
+                gap: 12px;
+            }
+
+            .divider {
+                width: 80%;
+                height: 2px;
+            }
+
+            .faltan-text {
+                font-size: 2rem;
+            }
+
+            .time-blocks {
+                gap: 6px;
+            }
+
+            .time-block {
+                min-width: 65px;
+                padding: 8px 10px;
+            }
+
+            .time-block .number {
+                font-size: 28px;
+            }
+
+            .time-block .label {
+                font-size: 8px;
+            }
+
+            .final-text {
+                font-size: 18px;
+                text-align: center;
+            }
+        }
+
+        /* Mobile Small */
+        @media (max-width: 400px) {
+            .time-blocks {
+                display: grid;
+                grid-template-columns: repeat(4, 1fr);
+                gap: 8px;
+                width: 100%;
+                max-width: 100%;
+            }
+
+            .time-block {
+                min-width: unset;
+            }
+
+            .logos-section {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="countdown-banner">
+        <!-- Logos -->
+        <div class="logos-section">
+            <a href="https://elcomercio.pe/noticias/copa-asia/" target="_blank">
+                <img src="./img/logo-copa-asia.png" alt="" width="100%">
+            </a>
+        </div>
+
+        <!-- Divider -->
+        <div class="divider"></div>
+
+        <!-- Faltan -->
+        <div class="faltan-text">FALTAN</div>
+
+        <!-- Time Blocks -->
+        <div class="time-blocks">
+            <div class="time-block">
+                <span class="label">DÍAS</span>
+                <span class="number" id="days">55</span>
+            </div>
+            <div class="time-block">
+                <span class="label">HORAS</span>
+                <span class="number" id="hours">20</span>
+            </div>
+            <div class="time-block">
+                <span class="label">MINUTOS</span>
+                <span class="number" id="minutes">20</span>
+            </div>
+            <div class="time-block">
+                <span class="label">SEGUNDOS</span>
+                <span class="number" id="seconds">20</span>
+            </div>
+        </div>
+
+        <!-- Final Text -->
+        <div class="final-text">
+            PARA LA<br>GRAN FINAL
+        </div>
+    </div>
+
+    <script>
+        // ===== CONFIGURACIÓN =====
+        // Cambia esta fecha a la fecha de tu evento
+        const eventDate = new Date('2026-02-28T18:00:00').getTime();
+        // =========================
+
+        const daysEl = document.getElementById('days');
+        const hoursEl = document.getElementById('hours');
+        const minutesEl = document.getElementById('minutes');
+        const secondsEl = document.getElementById('seconds');
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = eventDate - now;
+
+            if (distance < 0) {
+                daysEl.textContent = '00';
+                hoursEl.textContent = '00';
+                minutesEl.textContent = '00';
+                secondsEl.textContent = '00';
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            daysEl.textContent = String(days).padStart(2, '0');
+            hoursEl.textContent = String(hours).padStart(2, '0');
+            minutesEl.textContent = String(minutes).padStart(2, '0');
+            secondsEl.textContent = String(seconds).padStart(2, '0');
+        }
+
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+    </script>
+</body>
+</html>
