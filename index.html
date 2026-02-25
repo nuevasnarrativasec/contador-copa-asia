@@ -4,7 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Contador - Copa Juvenil Asia 2026</title>
+    
     <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Roboto:wght@500;700;900&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
     <style>
         * {
             margin: 0;
@@ -32,14 +36,27 @@
         }
 
         .countdown-banner {
-            background: #ffffff;
+            background-image: url('./img/bg-desktop.jpg');
+            background-position: center 65%;
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-color: #ffffff;
             display: flex;
             align-items: center;
             padding: 15px 25px;
-            gap: 20px;
+            row-gap: 0px;
             flex-wrap: wrap;
             justify-content: center;
             max-width: 1290px;
+            padding-bottom: 30px;
+            padding-top: 5px;
+            column-gap: 20px;
+        }
+
+        img.logo-comercio {
+            display: block;
+            height: auto;
+            max-width: 150px;            
         }
 
         /* Logos Section */
@@ -48,6 +65,10 @@
             align-items: center;
             gap: 15px;
         }
+            .logos-section img{
+                max-width: 100px;
+                height: auto;
+            }
 
         .logo-copa {
             display: flex;
@@ -111,9 +132,9 @@
 
         /* Faltan Text */
         .faltan-text {
-            font-family: 'Sequel100Black-85';
+            font-family: "Roboto", sans-serif;
             font-size: 2.3rem;
-            font-weight: 700;
+            font-weight: 900;
             color: #000;
         }
 
@@ -151,12 +172,36 @@
 
         /* Final Text */
         .final-text {
-            font-family: 'Sequel100Black-85';
+            font-family: "Roboto", sans-serif;
             font-size: 1.4rem;
-            font-weight: 700;
+            font-weight: 900;
             color: #000;
             line-height: 1.1;
             text-align: left;
+        }
+
+        /* Finished Message */
+        .finished-text {
+            display: none;
+            font-family: "Roboto", sans-serif;
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: #000;
+            line-height: 1;
+        }
+
+        .clear{
+            clear: both;
+            display: block;
+            width: 100%;
+        }
+
+        @media (max-width: 1100px) {
+            .finished-text { font-size: 1.8rem; }
+        }
+
+        @media (max-width: 768px) {
+            .finished-text { font-size: 1.4rem; text-align: center; }
         }
 
         /* ===== RESPONSIVE ===== */
@@ -203,6 +248,7 @@
             }
 
             .divider {
+                display: none;
                 width: 80%;
                 height: 2px;
             }
@@ -252,15 +298,24 @@
                 flex-wrap: wrap;
                 justify-content: center;
             }
+
+            .countdown-banner {
+                background-image: url('./img/bg-movil.jpg');
+                flex-direction: column;
+            }
         }
     </style>
 </head>
 <body>
     <div class="countdown-banner">
+
+        <img src="./img/logo-comercio.png" alt="" width="100%" class="logo-comercio">
+        <div class="clear"></div>
+
         <!-- Logos -->
         <div class="logos-section">
             <a href="https://elcomercio.pe/noticias/copa-asia/" target="_blank">
-                <img src="./img/logo-copa-asia.png" alt="" width="100%">
+                <img src="./img/logo-copa-asia-vertical.png" alt="" width="100%">
             </a>
         </div>
 
@@ -268,7 +323,7 @@
         <div class="divider"></div>
 
         <!-- Faltan -->
-        <div class="faltan-text">FALTAN</div>
+        <div class="faltan-text">¡FALTAN!</div>
 
         <!-- Time Blocks -->
         <div class="time-blocks">
@@ -292,30 +347,43 @@
 
         <!-- Final Text -->
         <div class="final-text">
-            PARA LA<br>GRAN FINAL
+            ¡PARA LA GRAN FINAL!
+        </div>
+
+        <!-- Finished Message (shown when countdown ends) -->
+        <div class="finished-text" id="finished-message">
+            ¡YA SE JUEGA LA GRAN FINAL!
         </div>
     </div>
 
     <script>
         // ===== CONFIGURACIÓN =====
         // Cambia esta fecha a la fecha de tu evento
-        const eventDate = new Date('2026-02-28T18:00:00').getTime();
+        const eventDate = new Date('2026-02-28T16:20:00-05:00').getTime();
         // =========================
 
         const daysEl = document.getElementById('days');
         const hoursEl = document.getElementById('hours');
         const minutesEl = document.getElementById('minutes');
         const secondsEl = document.getElementById('seconds');
+        const finishedMsg = document.getElementById('finished-message');
+        const faltanText = document.querySelector('.faltan-text');
+        const timeBlocks = document.querySelector('.time-blocks');
+        const finalText = document.querySelector('.final-text');
+
+        function showFinished() {
+            faltanText.style.display = 'none';
+            timeBlocks.style.display = 'none';
+            finalText.style.display = 'none';
+            finishedMsg.style.display = 'block';
+        }
 
         function updateCountdown() {
             const now = new Date().getTime();
             const distance = eventDate - now;
 
             if (distance < 0) {
-                daysEl.textContent = '00';
-                hoursEl.textContent = '00';
-                minutesEl.textContent = '00';
-                secondsEl.textContent = '00';
+                showFinished();
                 return;
             }
 
